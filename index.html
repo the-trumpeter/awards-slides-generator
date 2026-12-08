@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Awards Slides Generator</title>
+
+	<style>
+		:root {
+			--control-margin-bottom: 10rem;
+			--control-margin-top: 18rem;
+			font-family: sans-serif;
+		}
+		input {
+			font-size: 1rem
+		}
+		.vstack {
+			display: flex;
+			flex-direction: column;
+		}
+		.hstack {
+			display: flex;
+			flex-direction: row;
+			margin: 20px;
+			gap: 20px;
+			align-items: flex-start;
+		}
+		.content {
+			justify-content: center;
+			align-items: center;
+			flex: 0 0 22rem;
+		}
+		#students {
+			background-color: #00000005;
+			border-radius: 5px;
+			padding: 5px 15px;
+			height: calc(
+				100vh
+				  - var(--control-margin-top)
+				  - var(--control-margin-bottom)
+			);
+			
+		}
+
+		.student-card {
+			margin-top: 10px;
+
+			background-color: #00000060;
+			border-radius: 5px;
+			padding: 5px;
+			box-shadow: -1px 2px 8px #00000044;
+
+			min-width: 20rem;
+
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+
+			.name {
+				font-weight: bold;
+				margin-bottom: 5px;
+			}
+		}
+
+		#slides-display {
+			height: 95vh;
+			flex: 1 1 0;
+			min-width: 0;
+			box-sizing: border-box;
+			overflow: auto;
+		}
+
+		@media (max-width: 800px) {
+			.hstack {
+				flex-direction: column;
+			}
+			.content {
+				flex: 0 0 auto;
+				width: 100%;
+				box-sizing: border-box;
+			}
+			#slides-display {
+				width: 100%;
+				height: 75vh;
+			}
+		}
+	</style>
+
+	<script src="./keyboard-shortcuts.js" defer></script>
+	<script src="./generate-slides.js" defer></script>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+	<div class="hstack">
+	<div class="content vstack">
+
+		<!-- Instructions -->
+		<table style="margin-bottom: 1rem">
+			<style>.glyph { text-align: right; } </style>
+			<tr><td class="glyph"> &#x21b5 </td><td> Next Student </td> </tr>
+			<tr><td class="glyph"> &#x21e7 + &#x21b5 </td><td> Next Award </td> </tr>
+			<!-- <tr><td class="glyph"> &#x21e5 </td><td> Autocomplete </td></tr> -->
+		</table>
+
+		<!-- List of students & awards -->
+		<div id="students" class="vstack">
+
+			<!-- One student and their awards
+			<div class="student-card vstack">
+				<input class="name" placeholder="Name"/>
+				<input class="award" placeholder="Award"/>
+			</div>
+			-->
+
+		</div> <!-- students -->
+
+		<!-- Options for generation & PDF settings -->
+		<div id="options" class="vstack" style="margin-top: 2rem; gap: 15px">
+
+			<div>
+				<label for="background">Background image:</label>
+				<input name="background" id="background" type="file"/>
+			</div>
+			<div>
+				<label for="font">Font:</label>
+				<input name="font" id="font" placeholder="Roboto"/>
+			</div>
+			<div>
+				<label for="max">Max students per slide:</label>
+				<input name="max" id="max" placeholder="4" />
+			</div>
+			<div class="vstack" style="gap: 5px">
+				<input id="csv-file" type="file" accept=".csv,text/csv" hidden />
+				<div class="hstack" style="gap: 10px; margin: 0">
+					<button id="csv-import-button" type="button">Import CSV</button>
+					<button id="csv-export-button" type="button">Export CSV</button>
+				</div>
+				<!-- <small>CSV columns: Student, Award. One row per award; repeated student names are grouped on import. Import replaces the current list.</small> -->
+			</div>
+
+			<button id="generate" style="font-size: 1.1rem" onclick="generateSlidesPDF()">Export PDF</button>
+			
+			<div>
+				<div style="font-size: 0.9rem; color: #00000080; margin-top: 1rem">
+					v1 2026-8-12
+				</div>
+				<a href="https://github.com/the-trumpeter/awards-slides-generator/issues/new" style="font-size: 0.9rem; color: #00000080; margin-top: 1rem">Report bug/idea</a>
+			</div>
+		</div>
+
+
+	</div> <!-- content -->
+
+	<div id="slides-display">
+		<div id="slides" class="vstack" style="gap: 20px">
+			<link rel="stylesheet" href="./slides.css">
+			<!-- Generated slides stored here for PDFing -->
+		</div>
+	</div>
+
+
+</div>
+</body>
+</html>

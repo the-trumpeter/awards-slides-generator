@@ -1,0 +1,38 @@
+:root {
+	--debug-scale-denominator: 1;
+	--font-size: 55px; 
+}
+
+.slide {
+	font-family: var(--slide-font, 'Roboto', sans-serif);
+	background-image: var(--slide-background, url("./placeholder.png"));
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	height: calc(1080px/var(--debug-scale-denominator));
+	width: calc(1920px/var(--debug-scale-denominator));
+}
+
+.slide #body {
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.slide table {
+	width: 90%;
+	min-height: 80%;
+	padding-left: 40px;
+	margin: 0 auto;
+}
+
+.slide td {
+	/* border: 1px solid black;\ */
+	font-size: calc(var(--font-size)/var(--debug-scale-denominator));
+	line-height: calc(var(--font-size)/var(--debug-scale-denominator) + 10px);
+}
+
+.slide .name {
+	padding-right: 15px;
+}

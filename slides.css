@@ -36,3 +36,7 @@
 .slide .name {
 	padding-right: 15px;
 }
+
+.slide .awards {
+	text-indent: 2em hanging each-line;
+}

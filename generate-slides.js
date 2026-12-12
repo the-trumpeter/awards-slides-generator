@@ -53,7 +53,8 @@ class Slide {
 		// 		<table id="awards">
 		// 			<tr>
 		// 				<td class="name">John Doe</td>
-		// 				<td>Course Distinction: Music <br/>
+		// 				<td class="awards">
+		// 					Course Distinction: Music <br/>
 		// 					Extra-Curricular Award
 		// 				</td>
 		// 			</tr>
@@ -64,7 +65,7 @@ class Slide {
 		for (const [studentName, awards] of Object.entries(this.awards)) {
 			const row = document.createElement("tr");	row.className = "student"
 			const nameCell = document.createElement("td");	nameCell.className = "name";	nameCell.textContent = studentName
-			const awardsCell = document.createElement("td");	awardsCell.innerHTML = awards.join("<br />")
+			const awardsCell = document.createElement("td");	awardsCell.className = "awards";	awardsCell.innerHTML = awards.join("<br />")
 
 			row.appendChild(nameCell)
 			row.appendChild(awardsCell)
@@ -108,8 +109,8 @@ function generateSlidesPDF(save = true) {
 	const SLIDE_HEIGHT = 1080; const SLIDE_WIDTH = 1920
 	const TABLE_HEIGHT = SLIDE_HEIGHT * 0.8; // 80% of slide height for table
 
-	const maximumAwardsOnSlide = Math.floor(TABLE_HEIGHT / TABLE_FONT_SIZE_INCLUDING_SPACING);
-	// This assumes that no awards spill over line. However, a buffer exists in the table height.
+	const maximumAwardsOnSlide = Math.floor(TABLE_HEIGHT / TABLE_FONT_SIZE_INCLUDING_SPACING) - 1;
+	// This assumes that no awards spill over line. However, a buffer exists in the table height and a 1line buffer is subtracted.
 
 	var currentSlide = new Slide();
 

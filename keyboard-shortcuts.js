@@ -129,7 +129,7 @@ function parseStudentsCSV(text) {
 	}
 
 	const header = rows[0].map(value => value.trim().toLowerCase())
-	if (header.length !== 2 || header[0] !== "student" || header[1] !== "award") {
+	if (header.length !== 2 /*|| header[0] !== "student" || header[1] !== "award"*/) {
 		throw new Error('Expected the CSV headers "Student,Award".')
 	}
 
